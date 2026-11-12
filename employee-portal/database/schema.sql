@@ -1,5 +1,5 @@
 -- =====================================================================
---  بوابة تواصل موظفي بلدية مدينة الظهران
+--  بوابة تواصل موظفي بلدية الظهران
 --  ملف بناء قاعدة البيانات (MySQL / MariaDB)
 --  إعداد: مجد عبد العزيز إبراهيم - التدريب التعاوني 2026
 -- =====================================================================
@@ -11,7 +11,7 @@ CREATE DATABASE IF NOT EXISTS dhahran_portal
 USE dhahran_portal;
 
 -- حذف الجداول القديمة بترتيب يراعي المفاتيح الأجنبية
-DROP TABLE IF EXISTS tasks, project_members, projects, events,
+DROP TABLE IF EXISTS login_attempts, tasks, project_members, projects, events,
                      forum_replies, forum_topics, forum_categories,
                      channel_reads, channel_members, messages, channels,
                      users, departments;
@@ -164,6 +164,18 @@ CREATE TABLE tasks (
   created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (project_id)  REFERENCES projects(id) ON DELETE CASCADE,
   FOREIGN KEY (assigned_to) REFERENCES users(id)    ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 14) محاولات الدخول الخاطئة (للإيقاف المؤقت بعد تكرار المحاولات)
+-- ---------------------------------------------------------------------
+CREATE TABLE login_attempts (
+  id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email         VARCHAR(190) NOT NULL,
+  ip            VARCHAR(45)  NOT NULL,
+  attempted_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_email_time (email, attempted_at),
+  INDEX idx_ip_time (ip, attempted_at)
 ) ENGINE=InnoDB;
 
 -- =====================================================================

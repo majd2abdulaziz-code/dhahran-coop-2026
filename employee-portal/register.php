@@ -7,6 +7,11 @@ require_once __DIR__ . '/includes/functions.php';
 if (current_user()) {
     redirect('dashboard.php');
 }
+if (!ALLOW_REGISTRATION) {
+    // التسجيل مغلق (مثل نسخة العرض العامة): الدخول بالحساب التجريبي فقط
+    flash('إنشاء الحسابات مغلق في هذه النسخة، استخدم الحساب التجريبي.', 'error');
+    redirect('index.php');
+}
 
 $departments = db()->query('SELECT id, name FROM departments ORDER BY name')->fetchAll();
 $errors = [];
@@ -31,23 +36,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $exists = db()->prepare('SELECT 1 FROM users WHERE email = ?');
         $exists->execute([$email]);
-        if ($exists->fetch()) {
-            $errors[] = 'هذا البريد مسجل مسبقاً';
+        if (!$exists->fetch()) {
+            $stmt = db()->prepare(
+                'INSERT INTO users (full_name, email, password_hash, job_title, department_id) VALUES (?,?,?,?,?)'
+            );
+            $stmt->execute([$name, $email, password_hash($pass, PASSWORD_DEFAULT), $title ?: null, $dept]);
+            // اعتبار الرسائل السابقة في القنوات العامة مقروءة حتى لا تصل للموظف الجديد إشعارات قديمة
+            db()->prepare(
+                "INSERT INTO channel_reads (user_id, channel_id, last_read_id)
+                 SELECT ?, c.id, COALESCE((SELECT MAX(m.id) FROM messages m WHERE m.channel_id = c.id), 0)
+                 FROM channels c WHERE c.type = 'public'"
+            )->execute([db()->lastInsertId()]);
         }
-    }
-
-    if (!$errors) {
-        $stmt = db()->prepare(
-            'INSERT INTO users (full_name, email, password_hash, job_title, department_id) VALUES (?,?,?,?,?)'
-        );
-        $stmt->execute([$name, $email, password_hash($pass, PASSWORD_DEFAULT), $title ?: null, $dept]);
-        // اعتبار الرسائل السابقة في القنوات العامة مقروءة حتى لا تصل للموظف الجديد إشعارات قديمة
-        db()->prepare(
-            "INSERT INTO channel_reads (user_id, channel_id, last_read_id)
-             SELECT ?, c.id, COALESCE((SELECT MAX(m.id) FROM messages m WHERE m.channel_id = c.id), 0)
-             FROM channels c WHERE c.type = 'public'"
-        )->execute([db()->lastInsertId()]);
-        flash('تم إنشاء الحساب بنجاح، يمكنك تسجيل الدخول الآن');
+        // الرسالة نفسها في الحالتين حتى لا تكشف الصفحة هل البريد مسجل مسبقًا
+        flash('تم استلام طلب التسجيل. إذا لم يكن البريد مسجلًا من قبل فيمكنك تسجيل الدخول الآن.');
         redirect('index.php');
     }
 }

@@ -1,0 +1,8 @@
+# منع عرض محتوى المجلدات
+Options -Indexes
+
+# منع الوصول المباشر إلى ملفات الإعداد وقاعدة البيانات والتوثيق
+<FilesMatch "\.(sql|md|ini|log|sh)$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/?(.*/)?(config|database|includes)/

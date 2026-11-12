@@ -4,7 +4,7 @@
     <span class="brand-logo lg">ظ</span>
     <div>
       <strong>بوابة الموظفين</strong>
-      <small>بلدية مدينة الظهران</small>
+      <small>بلدية الظهران</small>
     </div>
   </div>
   <div class="auth-side-body">
@@ -16,5 +16,5 @@
       <li><?= icon('projects') ?><span>متابعة المشاريع والمهام ونسب الإنجاز</span></li>
     </ul>
   </div>
-  <small class="auth-side-foot">إدارة تقنية المعلومات</small>
+  <small class="auth-side-foot">إدارة تقنية المعلومات · نموذج تدريبي</small>
 </aside>

@@ -15,11 +15,14 @@ $flash = get_flash();
 require __DIR__ . '/head.php';
 ?>
 <body>
+<?php if (DEMO_MODE): ?>
+<div class="demo-strip" role="note">نسخة عرض تجريبية: جميع البيانات تجريبية، والبوابة نموذج تدريبي وليست نظامًا رسميًا لبلدية الظهران.</div>
+<?php endif; ?>
 
 <!-- شريط التعريف العلوي -->
 <div class="gov-strip">
   <div class="container">
-    <span><?= icon('shield') ?> منصة داخلية لموظفي بلدية مدينة الظهران</span>
+    <span><?= icon('shield') ?> منصة داخلية لموظفي بلدية الظهران</span>
     <span class="hide-sm"><?= date('Y/m/d') ?></span>
   </div>
 </div>
@@ -31,7 +34,7 @@ require __DIR__ . '/head.php';
       <span class="brand-logo">ظ</span>
       <span class="brand-text">
         <strong>بوابة الموظفين</strong>
-        <small>بلدية مدينة الظهران</small>
+        <small>بلدية الظهران</small>
       </span>
     </a>
 
@@ -42,7 +45,7 @@ require __DIR__ . '/head.php';
           <?php if ($key === 'chat'): ?><b class="count-badge" data-unread-badge hidden></b><?php endif; ?>
         </a>
       <?php endforeach; ?>
-      <a href="logout.php" class="nav-logout"><?= icon('logout') ?><span>تسجيل الخروج</span></a>
+      <form method="post" action="logout.php" class="logout-form"><?= csrf_field() ?><button type="submit" class="nav-logout"><?= icon('logout') ?><span>تسجيل الخروج</span></button></form>
     </nav>
 
     <div class="header-actions">
@@ -84,7 +87,7 @@ require __DIR__ . '/head.php';
             <small class="muted"><?= e($user['email']) ?></small>
           </div>
           <a href="directory.php"><?= icon('users') ?> دليل الموظفين</a>
-          <a href="logout.php" class="danger"><?= icon('logout') ?> تسجيل الخروج</a>
+          <form method="post" action="logout.php" class="logout-form"><?= csrf_field() ?><button type="submit" class="danger"><?= icon('logout') ?> تسجيل الخروج</button></form>
         </div>
       </div>
 

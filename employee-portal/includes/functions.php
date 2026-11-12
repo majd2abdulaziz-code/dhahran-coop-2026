@@ -4,16 +4,66 @@
  */
 
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/icons.php';
+
+// ---------- ترويسات الحماية في المتصفح ----------
+if (!headers_sent()) {
+    header("Content-Security-Policy: default-src 'self'; script-src 'self'; "
+        . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
+        . "img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; "
+        . "form-action 'self'; frame-ancestors 'none'");
+    header('X-Frame-Options: DENY');                 // منع عرض البوابة داخل موقع آخر
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: same-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+}
 
 // ---------- إعداد جلسة آمنة ----------
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');      // رفض أرقام الجلسات غير الصادرة من الخادم
     session_set_cookie_params([
         'httponly' => true,       // منع JavaScript من قراءة الكوكي (حماية من XSS)
         'samesite' => 'Lax',      // حماية إضافية من CSRF
         'secure'   => !empty($_SERVER['HTTPS']),
     ]);
     session_start();
+
+    // إنهاء الجلسة تلقائيًا بعد مدة عدم النشاط
+    $now = time();
+    if (!empty($_SESSION['user_id']) && isset($_SESSION['last_activity'])
+        && $now - $_SESSION['last_activity'] > SESSION_IDLE_SECONDS) {
+        $_SESSION = [];
+        session_regenerate_id(true);
+        $_SESSION['flash'] = ['msg' => 'انتهت الجلسة لعدم النشاط، سجّل الدخول من جديد', 'type' => 'error'];
+    }
+    $_SESSION['last_activity'] = $now;
+}
+
+/* ---------- الحد من محاولات الدخول الخاطئة ---------- */
+
+/** هل تجاوز هذا البريد أو هذا العنوان الحد المسموح من المحاولات الخاطئة؟ */
+function login_locked(string $email, string $ip): bool
+{
+    $stmt = db()->prepare(
+        'SELECT COUNT(*) FROM login_attempts
+         WHERE (email = ? OR ip = ?) AND attempted_at > NOW() - INTERVAL ' . (int)LOGIN_WINDOW_MINUTES . ' MINUTE'
+    );
+    $stmt->execute([mb_strtolower($email), $ip]);
+    return (int)$stmt->fetchColumn() >= LOGIN_MAX_ATTEMPTS;
+}
+
+/** تسجيل محاولة دخول خاطئة */
+function record_failed_login(string $email, string $ip): void
+{
+    db()->prepare('INSERT INTO login_attempts (email, ip) VALUES (?, ?)')
+        ->execute([mb_substr(mb_strtolower($email), 0, 190), $ip]);
+}
+
+/** مسح المحاولات الخاطئة بعد دخول ناجح */
+function clear_failed_logins(string $email): void
+{
+    db()->prepare('DELETE FROM login_attempts WHERE email = ?')->execute([mb_strtolower($email)]);
 }
 
 /** تهريب المخرجات لمنع هجمات XSS */

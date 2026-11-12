@@ -92,7 +92,7 @@ require __DIR__ . '/includes/header.php';
     <?php if ($canEdit): ?>
       <form method="post" class="inline">
         <?= csrf_field() ?><input type="hidden" name="action" value="status">
-        <select name="status" onchange="this.form.submit()">
+        <select name="status" data-autosubmit>
           <?php foreach (['planning', 'active', 'completed', 'on_hold'] as $s): ?>
             <option value="<?= $s ?>" <?= $project['status'] === $s ? 'selected' : '' ?>><?= label($s) ?></option>
           <?php endforeach; ?>

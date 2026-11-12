@@ -6,6 +6,8 @@
   const DAYS   = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
   const grid     = document.getElementById('calendar');
+  // بيانات المستخدم الحالي من خصائص العنصر (بدل سكربت داخل الصفحة)
+  const CURRENT_USER = { id: Number(grid.dataset.userId), admin: grid.dataset.admin === '1' };
   const title    = document.getElementById('monthTitle');
   const panel    = document.getElementById('dayPanel');
   const dayTitle = document.getElementById('dayTitle');

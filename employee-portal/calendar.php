@@ -29,7 +29,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <div class="card">
-  <div class="calendar" id="calendar"></div>
+  <div class="calendar" id="calendar" data-user-id="<?= (int)$user['id'] ?>" data-admin="<?= $user['role'] === 'admin' ? '1' : '0' ?>"></div>
 </div>
 
 <!-- تفاصيل يوم محدد -->
@@ -66,9 +66,5 @@ require __DIR__ . '/includes/header.php';
   </form>
 </dialog>
 
-<script>
-  // بيانات المستخدم الحالي لتحديد صلاحية الحذف
-  window.CURRENT_USER = { id: <?= (int)$user['id'] ?>, admin: <?= $user['role'] === 'admin' ? 'true' : 'false' ?> };
-</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

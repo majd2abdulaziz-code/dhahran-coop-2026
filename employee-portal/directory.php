@@ -29,7 +29,7 @@ require __DIR__ . '/includes/header.php';
 
 <form class="toolbar" method="get">
   <div class="search-box"><?= icon('search') ?><input name="q" placeholder="ابحث بالاسم أو المسمى الوظيفي..." value="<?= e($q) ?>"></div>
-  <select name="dept" onchange="this.form.submit()">
+  <select name="dept" data-autosubmit>
     <option value="">جميع الإدارات</option>
     <?php foreach ($departments as $d): ?>
       <option value="<?= $d['id'] ?>" <?= $dept === (int)$d['id'] ? 'selected' : '' ?>><?= e($d['name']) ?></option>

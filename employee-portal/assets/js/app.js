@@ -98,6 +98,11 @@ const App = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  // إرسال النموذج تلقائيًا عند تغيير القائمة (بدل onchange داخل الصفحة)
+  document.querySelectorAll('select[data-autosubmit]').forEach((sel) => {
+    sel.addEventListener('change', () => sel.form && sel.form.submit());
+  });
+
   const html = document.documentElement;
 
   /* ---------------- الوضع الليلي / النهاري ---------------- */

@@ -1,5 +1,5 @@
 /* =====================================================================
-   بوابة تواصل موظفي بلدية مدينة الظهران — ملف التنسيق الرئيسي
+   بوابة تواصل موظفي بلدية الظهران — ملف التنسيق الرئيسي
    الهوية: طابع حكومي رسمي، خط IBM Plex Sans Arabic، وضع نهاري وليلي
    تصميم وتطوير المتدربة: مجد عبد العزيز علي إبراهيم
    ===================================================================== */
@@ -577,3 +577,13 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
   .auth-side-body, .auth-side-foot { display: none; }
   .auth-card { padding: 24px 20px; }
 }
+
+/* ---------- نسخة العرض وتسجيل الخروج (تحديث الأمان) ---------- */
+.demo-strip { background: #fff4d6; color: #6b4e00; text-align: center; font-size: .85rem; padding: 6px 12px; border-bottom: 1px solid #f0d78a; }
+[data-theme="dark"] .demo-strip { background: #3a3110; color: #f5dc8c; border-color: #5a4a14; }
+.logout-form { margin: 0; display: contents; }
+.logout-form button { font: inherit; background: none; border: 0; cursor: pointer; text-align: start; width: 100%; }
+.user-panel .logout-form button.danger { display: flex; align-items: center; gap: 10px; padding: 11px 16px; color: var(--danger); }
+.user-panel .logout-form button.danger:hover { background: var(--surface-2); }
+.nav .logout-form button.nav-logout { align-items: center; gap: 7px; padding: 12px; border-radius: var(--radius-sm); font-weight: 500; font-size: .9rem; }
+.nav .logout-form button.nav-logout .icon { width: 18px; height: 18px; }
