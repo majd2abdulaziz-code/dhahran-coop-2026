@@ -1,7 +1,3 @@
-<p align="center"><a href="#english">English</a> · <a href="#arabic">العربية</a></p>
-
-<a id="english"></a>
-
 # Dhahran Municipality KPI Dashboard 2026 (Power BI)
 
 I was asked to build a dashboard that measures departmental performance. I applied it to the 2026 data of the Development Control and Compliance Department, which tracks three indicators: inspection visits, transactions, and resolved visual-distortion cases.
@@ -30,40 +26,3 @@ Months appeared in alphabetical order rather than calendar order. Prefixing each
 | Final dashboard | Live pin to a dashboard |
 
 **Tools:** Excel, SharePoint, Power BI (web), Power Query
-
----
-
-<a id="arabic"></a>
-
-<div dir="rtl" align="right">
-
-# لوحة مؤشرات بلدية الظهران 2026 (Power BI)
-
-كُلّفت ببناء لوحة لقياس أداء الإدارات، وطبقتها على بيانات إدارة ضبط التنمية والامتثال لعام 2026م، وتتضمن ثلاثة مؤشرات: الزيارات الرقابية، والمعاملات، ومعالجة التشوهات البصرية.
-
-## خطوات التنفيذ
-
-1. **Excel:** أدخلت البيانات الشهرية من يناير إلى ديسمبر، ورتبتها في جدول واحد من خمسة أعمدة (الإدارة، والشهر، ورقم الشهر، والمؤشر، والقيمة)، فبلغ عدد الصفوف 36 صفًا.
-2. **مراجعة البيانات:** لاحظت تطابق قيم أبريل مع يوليو، وقيم أكتوبر مع ديسمبر، فأبلغت المشرف قبل اعتماد البيانات.
-3. **SharePoint:** سميت الجدول `tblCompliance` ورفعت الملف إلى مجلد خاص بالتدريب، ليكون مصدرًا واحدًا تحدّثه الإدارة شهريًا.
-4. **Power BI:** صممت اللوحة باستخدام نسخة الويب، لأن برنامج Power BI Desktop لا يعمل على أجهزة Mac.
-5. **الربط:** أنشأت التقرير من رابط الملف على SharePoint مباشرة عن طريق Power Query، بدلًا من رفع نسخة منفصلة.
-6. **التثبيت المباشر:** ثبّتُّ صفحة التقرير في لوحة معلومات باسم «مؤشرات بلدية الظهران - مباشر».
-7. **المشاركة:** أنشأت رابطًا داخليًا للوحة وأرسلته إلى المشرف.
-
-## مشكلة واجهتها وحلها
-
-ظهرت الأشهر مرتبة أبجديًا لا وفق ترتيب السنة، فأضفت رقم الشهر قبل اسمه (01 يناير، 02 فبراير، وهكذا) فظهرت بالترتيب الصحيح.
-
-## الصور
-
-| | |
-|---|---|
-| ![جدول البيانات في Excel](screenshots/1-excel-table.png) | ![اختيار الجدول في Power Query](screenshots/2-power-query.png) |
-| جدول البيانات في Excel | اختيار الجدول في Power Query |
-| ![اللوحة النهائية](screenshots/3-dashboard.png) | ![التثبيت المباشر](screenshots/4-live-pin.png) |
-| اللوحة النهائية | التثبيت المباشر في لوحة المعلومات |
-
-**الأدوات:** Excel وSharePoint وPower BI (نسخة الويب) وPower Query
-
-</div>
